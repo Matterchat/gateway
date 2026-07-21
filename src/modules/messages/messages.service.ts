@@ -94,7 +94,6 @@ export class MessagesService implements OnApplicationBootstrap {
   async sendMessage(user: User, channelId: string, message: string) {
     const msgEntity = await db.message.create({
       data: {
-        id: randomUUID(),
         content: message,
         channelId,
         userId: user.id,
